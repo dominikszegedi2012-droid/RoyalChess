@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoyalChess</title>
+<meta name="theme-color" content="#11150f">
+<style>
+:root{--bg:#11150f;--panel:#1b2119;--panel2:#252d22;--line:#343e30;--text:#f2f1e9;--muted:#aab2a2;--gold:#d9b75e;--sq1:#e9e4d4;--sq2:#78906c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#293925 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4vw;background:#11150feF;position:sticky;top:0;z-index:5}
+.brand{font-size:21px;font-weight:900;letter-spacing:-.7px;display:flex;align-items:center;gap:11px}.crown{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#f3d982,#a87b2c);display:grid;place-items:center;color:#19170f;font-size:23px}.brand span{color:var(--gold)}
+.header-right{color:var(--muted);font-size:12px;border:1px solid var(--line);border-radius:30px;padding:9px 13px}
+.wrap{max-width:1250px;margin:0 auto;padding:32px 24px 55px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px}
+nav{display:flex;flex-direction:column;gap:7px}.nav-title{font-size:10px;letter-spacing:1.6px;color:#778273;font-weight:800;margin:9px 12px}.navitem{border:0;background:transparent;color:var(--muted);padding:12px;border-radius:10px;text-align:left;font-size:13px}.navitem.active,.navitem:hover{background:#293426;color:white}.navitem.active{box-shadow:inset 3px 0 var(--gold)}
+main{min-width:0}.intro{margin-bottom:23px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:800}.intro h1{font-size:clamp(28px,4vw,39px);letter-spacing:-1.5px;margin:7px 0}.intro p{margin:0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(300px,1fr) 290px;gap:20px;align-items:start}.board-card,.card{background:linear-gradient(145deg,#1d241b,#171c16);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 45px #0003}.board-card{padding:17px}.player{display:flex;align-items:center;gap:10px;padding:0 2px 12px}.player.bottom{padding:12px 2px 0}.avatar{width:34px;height:34px;border-radius:10px;background:#303c2b;display:grid;place-items:center;font-size:19px}.player strong{font-size:13px}.player small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.turn{margin-left:auto;color:var(--muted);font-size:11px}
+.board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);overflow:hidden;border:5px solid #303a2b;border-radius:5px;user-select:none}.sq{position:relative;border:0;border-radius:0;display:grid;place-items:center;aspect-ratio:1;padding:0;background:var(--sq1);color:#171a16}.sq.dark{background:var(--sq2)}.sq.selected{box-shadow:inset 0 0 0 4px #f0c95d}.sq.target:after{content:"";position:absolute;width:24%;height:24%;border-radius:50%;background:#17231570}.sq.capture:after{content:"";position:absolute;inset:4px;border:4px solid #26321d88;border-radius:50%}.piece{font-family:"DejaVu Sans",serif;font-size:clamp(25px,4.2vw,52px);line-height:1;z-index:1;filter:drop-shadow(0 2px 1px #0003)}.coord{position:absolute;left:3px;bottom:2px;font-size:9px;font-weight:800;opacity:.7}
+.controls{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:11px 14px;font-size:12px;font-weight:800;cursor:pointer}.primary{background:var(--gold);color:#1b190f}.primary:hover{background:#efd17a}.secondary{background:#2b3527;border:1px solid #3c4937;color:var(--text)}.secondary:hover{background:#35422f}
+.side{display:flex;flex-direction:column;gap:14px}.card{padding:17px}.card h2{font-size:15px;margin:0 0 15px}.field{margin-bottom:13px}.field label{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.7px;margin-bottom:7px}.field select{width:100%;background:#11170f;border:1px solid #3a4635;border-radius:8px;color:white;padding:10px}.stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.stat:last-child{border:0}.stat span{color:var(--muted)}.status{font-size:12px;color:var(--muted);line-height:1.5;background:#11170f;border:1px solid var(--line);padding:11px;border-radius:9px;margin-top:12px}.status strong{color:var(--text)}.note{font-size:11px;color:#879181;line-height:1.5;margin:12px 0 0}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,15px);opacity:0;transition:.2s;background:var(--gold);color:#17150d;padding:11px 16px;border-radius:9px;font-weight:800;font-size:12px;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:#697463;font-size:11px;margin-top:25px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(4,1fr)}.nav-title{display:none}.navitem{text-align:center;padding:10px 4px}.grid{grid-template-columns:minmax(0,1fr) 270px}}
+@media(max-width:680px){header{height:62px;padding:0 16px}.header-right{display:none}.wrap{padding:22px 12px 40px}.grid{grid-template-columns:1fr}.board-card{padding:10px}.piece{font-size:clamp(26px,9vw,48px)}.side{display:grid;grid-template-columns:1fr 1fr}.card:last-child{grid-column:1/-1}}
+@media(max-width:430px){.side{grid-template-columns:1fr}.card:last-child{grid-column:auto}.sidebar{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="crown">♛</div>ROYAL<span>CHESS</span></div><div class="header-right">♟ &nbsp; Play. Improve. Rule.</div></header>
+<div class="wrap">
+<aside class="sidebar">
+ <div class="nav-title">MENÜ</div>
+ <button class="navitem active">♟ &nbsp; Játék</button>
+ <button class="navitem" id="friendsBtn">♙ &nbsp; Barátok</button>
+ <button class="navitem" id="rewardsBtn">♜ &nbsp; Jutalmak</button>
+ <button class="navitem" id="statsBtn">▤ &nbsp; Statisztikák</button>
+</aside>
+<main>
+ <section class="intro"><div class="eyebrow">A TE SAKKBIRODALMAD</div><h1>Üdv a RoyalChessben.</h1><p>Játssz. Fejlődj. Hódítsd meg a táblát.</p></section>
+ <section class="grid">
+  <div class="board-card">
+   <div class="player"><div class="avatar">🤖</div><div><strong>Royal Bot</strong><small id="botName">Kezdő · 1. szint</small></div><div class="turn" id="botTurn">Várakozik</div></div>
+   <div class="board" id="board" aria-label="Sakktábla"></div>
+   <div class="player bottom"><div class="avatar">👑</div><div><strong>Vendég játékos</strong><small>Fehér · Te</small></div><div class="turn" id="youTurn">Te következel</div></div>
+   <div class="controls"><button class="btn secondary" id="undo">↶ Visszalépés</button><button class="btn secondary" id="flip">⇅ Tábla fordítása</button><button class="btn secondary" id="restart">↻ Újrakezdés</button></div>
+  </div>
+  <div class="side">
+   <div class="card"><h2>⚔️ Játék beállítása</h2>
+    <div class="field"><label for="difficulty">BOT NEHÉZSÉGE</label><select id="difficulty"><option value="1">1 · Kezdő</option><option value="2">2 · Könnyű</option><option value="3">3 · Közepes</option><option value="4">4 · Haladó</option><option value="5">5 · Mester</option></select></div>
+    <div class="field"><label for="theme">SAKKTÁBLA</label><select id="theme"><option value="classic">Classic</option><option value="forest">Forest</option><option value="ocean">Ocean</option><option value="royal">Royal Gold</option></select></div>
+    <div class="field"><label for="pieces">BÁBUK</label><select id="pieces"><option value="classic">Classic</option><option value="minimal">Minimal</option></select></div>
+    <button class="btn primary" id="newGame" style="width:100%">Új játék indítása</button>
+    <p class="note">A bot jelenlegi verziója egyszerű gyakorló ellenfél. A magasabb szintek erősebb keresést kapnak a későbbi verziókban.</p>
+   </div>
+   <div class="card"><h2>📊 Statisztikák</h2><div class="stat"><span>Győzelmek</span><b id="wins">0</b></div><div class="stat"><span>Vereségek</span><b id="losses">0</b></div><div class="stat"><span>Döntetlenek</span><b id="draws">0</b></div><div class="stat"><span>Legjobb bot</span><b id="best">—</b></div></div>
+   <div class="card"><h2>🏆 Jutalmak</h2><div class="stat"><span>Silver bábuk</span><b id="progress">0 / 5</b></div><div class="status" id="status"><strong>Készen állsz?</strong><br>Válassz nehézséget, majd indíts játékot.</div><p class="note">A statisztikák ezen az eszközön, a böngésződben mentődnek. Online fiókok és baráti meghívók a következő fejlesztési lépésben jönnek.</p></div>
+  </div>
+ </section><footer>ROYALCHESS · Minden játszma egy új lehetőség.</footer>
+</main></div><div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ if(typeof Chess==="undefined"){$("status").innerHTML="<strong>A sakkmotor nem töltődött be.</strong><br>Ellenőrizd az internetkapcsolatot, majd frissíts.";return;}
+ const game=new Chess();let selected=null,legal=[],flipped=false,busy=false,counted=false;
+ const symbols={w:{k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},b:{k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"}};
+ const themes={classic:["#e9e4d4","#78906c"],forest:["#dce4cf","#607d55"],ocean:["#dce8e9","#638b9b"],royal:["#f0dfb9","#9b7845"]};
+ let stats;try{stats=JSON.parse(localStorage.getItem("royalchess-stats"))||{wins:0,losses:0,draws:0,best:0}}catch(e){stats={wins:0,losses:0,draws:0,best:0}}
+ function save(){localStorage.setItem("royalchess-stats",JSON.stringify(stats));updateStats()}
+ function updateStats(){$("wins").textContent=stats.wins;$("losses").textContent=stats.losses;$("draws").textContent=stats.draws;$("best").textContent=stats.best?stats.best+"/5":"—";$("progress").textContent=Math.min(stats.wins,5)+" / 5"}
+ function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2000)}
+ function render(){let root=$("board");root.innerHTML="";let b=game.board();for(let ri=0;ri<8;ri++){let r=flipped?ri:7-ri;for(let ci=0;ci<8;ci++){let f=flipped?7-ci:ci,sq="abcdefgh"[f]+(r+1),p=b[r][f],el=document.createElement("button");el.className="sq "+((r+f)%2?"dark":"light");el.dataset.square=sq;if(selected===sq)el.classList.add("selected");if(legal.some(m=>m.to===sq))el.classList.add(game.get(sq)?"capture":"target");if(p){let span=document.createElement("span");span.className="piece";span.textContent=$("pieces").value==="minimal"?(p.type==="k"?"♚":p.type==="q"?"◆":p.type==="r"?"▰":p.type==="b"?"◈":p.type==="n"?"♞":"●"):symbols[p.color][p.type];el.appendChild(span)}if((!flipped&&r===0)||(flipped&&r===7)){let c=document.createElement("span");c.className="coord";c.textContent="abcdefgh"[f];el.appendChild(c)}el.addEventListener("click",()=>squareClick(sq));root.appendChild(el)}}$("youTurn").textContent=game.turn()==="w"?"Te következel":"Te vársz";$("botTurn").textContent=game.turn()==="b"?"Bot következik":"Várakozik"}
+ function squareClick(sq){if(busy||game.game_over()||game.turn()!=="w")return;let p=game.get(sq);if(selected&&legal.some(m=>m.to===sq)){let m=game.move({from:selected,to:sq,promotion:"q"});selected=null;legal=[];render();if(m){endCheck();if(!game.game_over())setTimeout(botMove,250)}return}if(p&&p.color==="w"){selected=sq;legal=game.moves({square:sq,verbose:true})}else{selected=null;legal=[]}render()}
+ const val={p:100,n:310,b:325,r:500,q:900,k:20000};
+ function evaluate(){let score=0,b=game.board();for(let r=0;r<8;r++)for(let c=0;c<8;c++){let p=b[r][c];if(p){let v=val[p.type];score+=(p.color==="b"?v:-v)}}return score}
+ function search(depth,alpha,beta,max){if(depth===0||game.game_over())return evaluate();let moves=game.moves({verbose:true});if(max){let best=-1e9;for(let m of moves){game.move(m);best=Math.max(best,search(depth-1,alpha,beta,false));game.undo();alpha=Math.max(alpha,best);if(beta<=alpha)break}return best}else{let best=1e9;for(let m of moves){game.move(m);best=Math.min(best,search(depth-1,alpha,beta,true));game.undo();beta=Math.min(beta,best);if(beta<=alpha)break}return best}}
+ function botMove(){if(game.game_over()||game.turn()!=="b")return;busy=true;let level=+$("difficulty").value,moves=game.moves({verbose:true}),chosen=moves[Math.floor(Math.random()*moves.length)];if(level>1){let depth=level<=3?1:level<=4?2:2,best=-1e9;for(let m of moves){game.move(m);let score=search(depth-1,-1e9,1e9,false);game.undo();if(score>best){best=score;chosen=m}}}game.move({from:chosen.from,to:chosen.to,promotion:"q"});busy=false;render();endCheck()}
+ function endCheck(){if(!game.game_over()){$("status").innerHTML="<strong>"+(game.turn()==="w"?"A te lépésed következik.":"A bot lépett.")+"</strong><br>"+(game.in_check()?"Sakk! ":"")+"Folytasd a játszmát.";return}if(counted)return;counted=true;if(game.in_checkmate()){if(game.turn()==="b"){stats.wins++;stats.best=Math.max(stats.best,+$("difficulty").value);$("status").innerHTML="<strong>Győztél! 👑</strong><br>Legyőzted a botot." ;toast("Győzelem!")}else{stats.losses++;$("status").innerHTML="<strong>A bot nyert.</strong><br>Próbáld újra!"}}else{stats.draws++;$("status").innerHTML="<strong>Döntetlen.</strong><br>Szép játszma!"}save()}
+ function start(){game.reset();selected=null;legal=[];busy=false;counted=false;$("botName").textContent=$("difficulty").selectedOptions[0].text+" · Royal Bot";$("status").innerHTML="<strong>Új játszma elindult.</strong><br>Te játszol a fehér bábukkal.";render()}
+ $("newGame").onclick=start;$("restart").onclick=start;$("flip").onclick=()=>{flipped=!flipped;render()};$("undo").onclick=()=>{if(busy||game.history().length===0)return;game.undo();if(game.turn()==="b"&&game.history().length)game.undo();selected=null;legal=[];counted=false;render();$("status").innerHTML="<strong>Visszaléptél.</strong><br>Gondold át a következő lépést."};
+ $("theme").onchange=()=>{let t=themes[$("theme").value];document.documentElement.style.setProperty("--sq1",t[0]);document.documentElement.style.setProperty("--sq2",t[1])};$("pieces").onchange=render;
+ $("difficulty").onchange=()=>{$("botName").textContent=$("difficulty").selectedOptions[0].text+" · Royal Bot"};
+ $("friendsBtn").onclick=()=>toast("A barátok és online meghívók a következő fejlesztési lépésben érkeznek.");$("rewardsBtn").onclick=()=>toast("A jutalomrendszer fejlesztés alatt.");$("statsBtn").onclick=()=>toast("A statisztikáid a jobb oldalon láthatók.");
+ updateStats();render();
+})();
+</script>
+</body></html>
