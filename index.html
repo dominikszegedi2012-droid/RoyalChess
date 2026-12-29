@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="hu">
 <head>
@@ -13,132 +14,209 @@
 
 body{
  margin:0;
- background:#08130e;
- color:#f5f1e7;
+ background:#161512;
+ color:#fff;
  font-family:Arial,sans-serif;
 }
 
 header{
- background:#10251a;
- padding:20px;
- border-bottom:2px solid #c9a64b;
+ height:75px;
+ background:#20201d;
+ border-bottom:1px solid #383832;
  display:flex;
  justify-content:space-between;
  align-items:center;
+ padding:0 30px;
 }
 
 .logo{
- font-size:30px;
- color:#e5c15d;
+ font-size:29px;
  font-weight:bold;
+ color:#81b64c;
+}
+
+.account{
+ display:flex;
+ align-items:center;
+ gap:12px;
 }
 
 button{
- background:#c9a64b;
- color:#111;
  border:0;
- padding:11px 16px;
- border-radius:8px;
+ border-radius:7px;
+ padding:11px 17px;
  font-weight:bold;
  cursor:pointer;
- margin:4px;
+ background:#81b64c;
+ color:#fff;
 }
 
-button:hover{background:#e5c15d}
+button:hover{background:#96c85e}
 
-input{
- width:100%;
- padding:13px;
- margin:8px 0 15px;
- background:#09150e;
+.secondary{
+ background:#393a35;
+}
+
+.secondary:hover{background:#505149}
+
+input,select{
+ background:#292a26;
  color:white;
- border:1px solid #49634e;
- border-radius:8px;
+ border:1px solid #505149;
+ border-radius:7px;
+ padding:13px;
+ width:100%;
+ margin:8px 0 15px;
 }
 
-label{color:#c9d5ca}
+main{
+ max-width:1450px;
+ width:96%;
+ margin:25px auto;
+}
 
 .card{
- background:#14271c;
- border:1px solid #38563f;
- border-radius:15px;
- padding:22px;
+ background:#20201d;
+ border:1px solid #383832;
+ border-radius:12px;
+ padding:20px;
  margin-bottom:20px;
 }
 
-h2{color:#e5c15d}
-
-main{
- width:95%;
- max-width:1100px;
- margin:30px auto;
-}
+h2{color:#81b64c}
 
 .layout{
  display:grid;
- grid-template-columns:1fr 1fr;
- gap:20px;
+ grid-template-columns:minmax(400px, 1.4fr) minmax(280px,.8fr);
+ gap:25px;
+ align-items:start;
 }
 
 .hidden{display:none!important}
-
-.status{
- color:#e5c15d;
- margin-top:12px;
-}
 
 #board{
  display:grid;
  grid-template-columns:repeat(8,1fr);
  width:100%;
- max-width:520px;
+ max-width:650px;
  aspect-ratio:1;
- margin:auto;
- border:5px solid #b89446;
+ margin:15px auto;
+ overflow:hidden;
+ border-radius:4px;
+ box-shadow:0 8px 30px #0008;
 }
 
 .square{
+ position:relative;
  display:flex;
- align-items:center;
  justify-content:center;
- font-size:clamp(25px,6vw,48px);
+ align-items:center;
+ aspect-ratio:1;
  cursor:pointer;
  user-select:none;
 }
 
-.light{background:#e7d8b7;color:#111}
-.dark{background:#638568;color:#111}
+.light{background:#eeeed2}
+.dark{background:#769656}
 
-.selected{
- outline:4px solid #e5bd45;
- outline-offset:-4px;
+.square img{
+ width:94%;
+ height:94%;
+ object-fit:contain;
+ pointer-events:none;
+ z-index:2;
 }
 
-.piece-white{color:#fff;text-shadow:1px 2px 3px #222}
-.piece-black{color:#171717;text-shadow:1px 1px 2px #aaa}
+.square:hover{filter:brightness(1.1)}
+
+.selected{
+ background:#f6f669!important;
+}
+
+.last-move{
+ background:#cdd26a!important;
+}
+
+.possible::after{
+ content:"";
+ width:25%;
+ height:25%;
+ border-radius:50%;
+ background:#0003;
+ position:absolute;
+}
+
+.capture::after{
+ content:"";
+ position:absolute;
+ width:85%;
+ height:85%;
+ border:5px solid #0003;
+ border-radius:50%;
+}
 
 #gameStatus{
  text-align:center;
- color:#e5c15d;
- margin:15px;
+ color:#d5d5d5;
  font-weight:bold;
+ margin:15px 0;
+}
+
+.player{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:12px;
+ background:#292a26;
+ border-radius:8px;
+ margin:10px 0;
+}
+
+.player-name{
+ font-weight:bold;
+}
+
+.elo{
+ color:#a5c96d;
+ font-size:13px;
+ margin-left:6px;
+}
+
+#moves{
+ max-height:250px;
+ overflow-y:auto;
+ background:#292a26;
+ border-radius:7px;
+ padding:12px;
+ line-height:2;
+}
+
+.move-number{color:#888}
+
+.status{
+ color:#a5c96d;
+ margin-top:12px;
 }
 
 nav{
  display:flex;
- gap:8px;
  flex-wrap:wrap;
+ gap:8px;
 }
 
 footer{
  text-align:center;
+ color:#888;
  padding:25px;
- color:#849487;
 }
 
-@media(max-width:750px){
+@media(max-width:850px){
  .layout{grid-template-columns:1fr}
- header{flex-direction:column;gap:12px}
+ header{padding:0 12px}
+ .logo{font-size:23px}
+ main{width:98%}
+ .card{padding:13px}
+ #board{max-width:100%}
 }
 </style>
 </head>
@@ -151,7 +229,7 @@ footer{
   <small>Játssz. Fejlődj. Hódíts.</small>
  </div>
 
- <div id="accountButtons">
+ <div class="account" id="accountButtons">
   <button onclick="showAuth()">Bejelentkezés</button>
  </div>
 </header>
@@ -162,11 +240,11 @@ footer{
  <h2>Üdv a RoyalChessben!</h2>
 
  <button onclick="setMode(false)">Bejelentkezés</button>
- <button onclick="setMode(true)">Regisztráció</button>
+ <button class="secondary" onclick="setMode(true)">Regisztráció</button>
 
  <div id="usernameArea" class="hidden">
   <label>Felhasználónév</label>
-  <input id="username" placeholder="Válassz nevet">
+  <input id="username" placeholder="Válassz felhasználónevet">
  </div>
 
  <label>E-mail-cím</label>
@@ -182,15 +260,33 @@ footer{
 
 <section id="profileSection" class="card hidden">
  <h2>Saját profil</h2>
- <p>Felhasználónév: <strong id="profileName"></strong></p>
+ <p id="profileName"></p>
  <p id="profileEmail"></p>
- <button onclick="logout()">Kijelentkezés</button>
+ <button class="secondary" onclick="logout()">Kijelentkezés</button>
 </section>
 
 <div class="layout">
 
 <section class="card">
+
  <h2>♟️ Sakkjáték</h2>
+
+ <div class="player">
+  <span>♚ Bot</span>
+  <span>1000 ELO</span>
+ </div>
+
+ <div id="gameStatus">Te vagy a fehér. Te következel!</div>
+
+ <div id="board"></div>
+
+ <div style="text-align:center">
+  <button onclick="newGame()">Új játék</button>
+  <button class="secondary" onclick="undoMove()">Visszalépés</button>
+  <button class="secondary" onclick="flipBoard()">Tábla forgatása</button>
+ </div>
+
+ <hr style="border-color:#383832;margin:20px 0">
 
  <label>Bot nehézsége</label>
  <select id="difficulty">
@@ -201,33 +297,33 @@ footer{
   <option value="5">5 – Mester</option>
  </select>
 
- <div id="gameStatus">Te vagy a fehér. Te következel!</div>
-
- <div id="board"></div>
-
- <div style="text-align:center;margin-top:15px">
-  <button onclick="newGame()">Új játék</button>
-  <button onclick="undoMove()">Visszalépés</button>
-  <button onclick="flipBoard()">Tábla forgatása</button>
- </div>
 </section>
 
-<section class="card">
- <h2>👤 Játékosközpont</h2>
+<section>
 
- <h3>Barátok keresése</h3>
- <p>Keress rá egy játékos pontos felhasználónevére.</p>
+ <div class="card">
+  <h2>📋 Lépések</h2>
+  <div id="moves">Még nem történt lépés.</div>
+ </div>
 
- <input id="friendSearch" placeholder="Felhasználónév">
- <button onclick="searchFriend()">Keresés</button>
+ <div class="card">
+  <h2>👥 Játékosközpont</h2>
 
- <div id="friendResults" class="status"></div>
+  <h3>Barátok keresése</h3>
 
- <hr style="border-color:#38563f;margin:25px 0">
+  <input id="friendSearch" placeholder="Felhasználónév">
 
- <h3>🏆 RoyalChess</h3>
- <p>Játssz a bot ellen, és fejleszd a sakkstratégiádat!</p>
- <p>Online baráti mérkőzések és ranglista későbbi fejlesztési fázisban.</p>
+  <button onclick="searchFriend()">Keresés</button>
+
+  <div id="friendResults" class="status"></div>
+ </div>
+
+ <div class="card">
+  <h2>🏆 RoyalChess</h2>
+  <p>Fejleszd a sakkstratégiádat, és győzd le a botot!</p>
+  <p>Online baráti mérkőzések és ranglista későbbi fejlesztési fázisban.</p>
+ </div>
+
 </section>
 
 </div>
@@ -239,10 +335,9 @@ footer{
 
 <script>
 
-// SUPABASE KAPCSOLAT
+// SUPABASE
 
 const SUPABASE_URL = "https://bxrikwflcmftarwheiku.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_orMUnbsfIcXmUOTrav88tg_UJE_m14x";
 
 const db = window.supabase.createClient(
@@ -250,7 +345,7 @@ const db = window.supabase.createClient(
  SUPABASE_KEY
 );
 
-// FELHASZNÁLÓI RENDSZER
+// FELHASZNÁLÓK
 
 let registerMode = false;
 let currentUser = null;
@@ -278,7 +373,7 @@ async function authenticate(){
  const status = document.getElementById("authStatus");
 
  if(!email || !password){
-  status.innerText = "Töltsd ki az összes szükséges mezőt!";
+  status.innerText = "Töltsd ki a mezőket!";
   return;
  }
 
@@ -291,22 +386,20 @@ async function authenticate(){
    const username = document.getElementById("username").value.trim();
 
    if(username.length < 3){
-    status.innerText = "A név legalább 3 karakter legyen!";
+    status.innerText = "A felhasználónév legalább 3 karakter legyen!";
     return;
    }
 
    const {error} = await db.auth.signUp({
     email,
     password,
-    options:{
-     data:{username:username}
-    }
+    options:{data:{username}}
    });
 
    if(error) throw error;
 
    status.innerText =
-   "Sikeres regisztráció! Ellenőrizd az e-mailjeidet, ha megerősítést kér.";
+   "Sikeres regisztráció! Ha szükséges, erősítsd meg az e-mail-címedet.";
 
   }else{
 
@@ -329,14 +422,27 @@ function showProfile(user){
 
  currentUser = user;
 
+ const name = user.user_metadata.username || "Játékos";
+
  document.getElementById("authSection").classList.add("hidden");
  document.getElementById("profileSection").classList.remove("hidden");
 
- document.getElementById("profileName").innerText =
- user.user_metadata.username || "Játékos";
+ document.getElementById("profileName").innerHTML =
+ "";
+
+ const profileName = document.getElementById("profileName");
+
+ const nameText = document.createElement("strong");
+ nameText.textContent = name;
+
+ const eloText = document.createElement("span");
+ eloText.className = "elo";
+ eloText.textContent = "(Kezdő ELO: 100)";
+
+ profileName.append(nameText," ",eloText);
 
  document.getElementById("profileEmail").innerText =
- user.email;
+ user.email || "";
 
  document.getElementById("accountButtons").innerHTML =
  "<button onclick='logout()'>Kilépés</button>";
@@ -371,7 +477,6 @@ checkSession();
 async function searchFriend(){
 
  const name = document.getElementById("friendSearch").value.trim();
-
  const result = document.getElementById("friendResults");
 
  if(!currentUser){
@@ -380,7 +485,7 @@ async function searchFriend(){
  }
 
  if(!name){
-  result.innerText = "Írj be egy felhasználónevet!";
+  result.innerText = "Írj be egy nevet!";
   return;
  }
 
@@ -391,7 +496,7 @@ async function searchFriend(){
  .limit(5);
 
  if(error){
-  result.innerText = "Keresési hiba: " + error.message;
+  result.innerText = "Hiba: " + error.message;
   return;
  }
 
@@ -400,21 +505,16 @@ async function searchFriend(){
   return;
  }
 
- result.innerText = data.map(x => x.username).join(", ");
+ result.innerText = data.map(x=>x.username).join(", ");
 }
 
-// SAKKJÁTÉK
+// SAKK
 
 const game = new Chess();
 
-const pieces = {
- r:"♜",n:"♞",b:"♝",q:"♛",k:"♚",p:"♟",
- R:"♜",N:"♞",B:"♝",Q:"♛",K:"♚",P:"♟"
-};
-
 let selected = null;
 let flipped = false;
-let history = [];
+let lastMove = null;
 
 function renderBoard(){
 
@@ -433,6 +533,10 @@ function renderBoard(){
 
  if(flipped) squares.reverse();
 
+ const possibleMoves = selected
+ ? game.moves({square:selected,verbose:true})
+ : [];
+
  squares.forEach(square=>{
 
   const col = square.charCodeAt(0)-97;
@@ -443,18 +547,40 @@ function renderBoard(){
   cell.className = "square " +
   ((row+col)%2===0 ? "light":"dark");
 
-  if(square===selected) cell.classList.add("selected");
+  if(square===selected){
+   cell.classList.add("selected");
+  }
+
+  if(lastMove && (square===lastMove.from || square===lastMove.to)){
+   cell.classList.add("last-move");
+  }
+
+  if(possibleMoves.some(m=>m.to===square)){
+   const targetPiece = game.get(square);
+
+   cell.classList.add(targetPiece ? "capture":"possible");
+  }
 
   const piece = game.get(square);
 
   if(piece){
-   cell.textContent = pieces[
-    piece.color==="w" ? piece.type.toUpperCase() : piece.type
-   ];
 
-   cell.classList.add(
-    piece.color==="w" ? "piece-white":"piece-black"
-   );
+   const color = piece.color==="w" ? "w":"b";
+   const type = piece.type.toUpperCase();
+
+   const img = document.createElement("img");
+
+   img.src =
+   `https://lichess1.org/assets/piece/cburnett/${color}${type}.svg`;
+
+   img.alt = color==="w" ? "Fehér bábu":"Fekete bábu";
+
+   img.onerror = function(){
+    this.style.display="none";
+    cell.textContent = piece.type.toUpperCase();
+   };
+
+   cell.appendChild(img);
   }
 
   cell.onclick = ()=>clickSquare(square);
@@ -463,11 +589,12 @@ function renderBoard(){
  });
 
  updateGameStatus();
+ updateMoves();
 }
 
 function clickSquare(square){
 
- if(game.game_over()) return;
+ if(game.game_over() || game.turn()!=="w") return;
 
  const piece = game.get(square);
 
@@ -481,12 +608,13 @@ function clickSquare(square){
 
   if(move){
 
-   history.push(move);
+   lastMove = move;
    selected = null;
+
    renderBoard();
 
    if(!game.game_over()){
-    setTimeout(botMove,350);
+    setTimeout(botMove,450);
    }
 
    return;
@@ -502,32 +630,43 @@ function clickSquare(square){
  renderBoard();
 }
 
+// BOT
+
 function botMove(){
 
- if(game.game_over()) return;
+ if(game.game_over() || game.turn()!=="b") return;
 
- let moves = game.moves();
+ const moves = game.moves({verbose:true});
 
  if(!moves.length) return;
 
  const level = Number(document.getElementById("difficulty").value);
 
- // A bot egyelőre véletlenszerű legális lépéseket választ.
- // A nehézségi szintek később valódi keresőalgoritmust kapnak.
+ // A bot jelenleg véletlenszerű legális lépéseket választ.
+ // A valódi nehézségi szintek későbbi sakkmotor-fejlesztést igényelnek.
 
  let move = moves[Math.floor(Math.random()*moves.length)];
 
- game.move(move);
+ const result = game.move({
+  from:move.from,
+  to:move.to,
+  promotion:"q"
+ });
+
+ lastMove = result;
 
  renderBoard();
 }
+
+// ÁLLAPOT
 
 function updateGameStatus(){
 
  const status = document.getElementById("gameStatus");
 
  if(game.in_checkmate()){
-  status.innerText = "Matt! A játék véget ért.";
+  status.innerText =
+  game.turn()==="w" ? "Matt! A bot nyert." : "Matt! Te nyertél!";
  }else if(game.in_draw()){
   status.innerText = "Döntetlen!";
  }else if(game.in_check()){
@@ -539,25 +678,81 @@ function updateGameStatus(){
  }
 }
 
+// LÉPÉSLISTA
+
+function updateMoves(){
+
+ const container = document.getElementById("moves");
+ const history = game.history();
+
+ if(!history.length){
+  container.innerText = "Még nem történt lépés.";
+  return;
+ }
+
+ container.innerHTML = "";
+
+ for(let i=0;i<history.length;i+=2){
+
+  const line = document.createElement("div");
+
+  const number = document.createElement("span");
+  number.className = "move-number";
+  number.textContent = (Math.floor(i/2)+1)+". ";
+
+  const white = document.createElement("strong");
+  white.textContent = history[i] || "";
+
+  const black = document.createElement("span");
+  black.textContent = history[i+1] || "";
+
+  line.append(number,white,document.createTextNode(" "),black);
+
+  container.appendChild(line);
+ }
+
+ container.scrollTop = container.scrollHeight;
+}
+
+// ÚJ JÁTÉK
+
 function newGame(){
+
  game.reset();
  selected = null;
- history = [];
+ lastMove = null;
+
  renderBoard();
 }
+
+// VISSZALÉPÉS
 
 function undoMove(){
 
- if(history.length===0 && game.history().length===0) return;
+ if(game.history().length===0) return;
 
  game.undo();
- game.undo();
+
+ if(game.turn()==="b" && game.history().length>0){
+  game.undo();
+ }
 
  selected = null;
+ lastMove = null;
+
+ const history = game.history({verbose:true});
+
+ if(history.length){
+  lastMove = history[history.length-1];
+ }
+
  renderBoard();
 }
 
+// TÁBLA FORGATÁSA
+
 function flipBoard(){
+
  flipped = !flipped;
  renderBoard();
 }
@@ -568,3 +763,4 @@ renderBoard();
 
 </body>
 </html>
+```
